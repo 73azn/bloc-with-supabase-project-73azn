@@ -1,26 +1,35 @@
+import 'package:bloc_with_supabase_project_73azn/controllers/bloc/auth/auth_bloc.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:cupertino_icons/cupertino_icons.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final bloc = context.read<AuthBloc>();
     return CupertinoFormSection(
       margin: EdgeInsetsGeometry.all(16),
       footer: Center(
-        child: CupertinoButton(child: Text("Sign in"), onPressed: () {}),
+        child: CupertinoButton(
+          child: Text("Sign in"),
+          onPressed: () {
+            bloc.add(AuthLoginEvent(context));
+          },
+        ),
       ),
       children: [
         CupertinoTextField(
-          placeholder: "email",
+          controller: bloc.emailController,
+          placeholder: "Email",
           padding: EdgeInsetsGeometry.symmetric(horizontal: 16, vertical: 8),
           suffix: Icon(CupertinoIcons.mail_solid),
         ),
         CupertinoTextField(
+          controller: bloc.passwordController,
           padding: EdgeInsetsGeometry.symmetric(horizontal: 16, vertical: 8),
           suffix: Icon(CupertinoIcons.eye),
-          placeholder: "password",
+          placeholder: "Password",
           obscureText: true,
         ),
       ],
