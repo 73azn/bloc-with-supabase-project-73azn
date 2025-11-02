@@ -1,102 +1,106 @@
-# Practical Assessment: Flutter Expense Tracker App with Bloc & Supabase
+# Flutter Expense Tracker (Bloc & Supabase)
+
+This project is a "Simple Expense Tracker" application built for a practical assessment. It allows users to register, log in, and manage their daily expenses.
+
+The app is built using Flutter, with **Flutter Bloc** for state management and **Supabase** as the backend-as-a-service (BaaS) for authentication and database operations.
+
+## 📺 Demo Video
+
+Check out a quick demonstration of the app's features here:
+[**Watch Demo Video on Google Drive.**](<https://drive.google.com/file/d/1kC2k9mAk2drLcG6xcfkpXjzconeu07r3/view?usp=drive_link>)
+
+## 📸 Screenshots
+
+| Login Screen | Expense List | Delete Expense | Expense Summary & Filter |
+| :----------: | :----------: | :--------------: | :----------------------: |
+| ![Login Screen](<flutter_02.png>) | ![Expense List](<flutter_01.png>) | ![delete Expense](<flutter_03.png>) | ![Expense Summary & Filter](<flutter_04.png>) |
+
 
 ---
 
-## 1. Introduction
+## 🛠️ Core Technologies Used
 
-The purpose of this assessment is to evaluate your ability to build a fully functional Flutter application using modern tools and technologies. You will develop a "Simple Expense Tracker" application that allows users to record and manage their daily expenses. This project focuses on implementing fundamental and advanced concepts such as state management using **Bloc** and working with a backend database using **Supabase**.
-
-## 2. Project Concept
-
-An expense tracking application that allows users to create their own accounts, record and categorize their expenses, and review them. Each user should have their own expense records that cannot be accessed by other users.
-
-## 3. Core Technical Requirements
-
-To successfully complete this project, you must use the following technologies:
-
-- **Programming Language:** Dart
-- **Framework:** Flutter
-- **State Management:** [Flutter Bloc](https://bloclibrary.dev/)
-- **Backend as a Service (BaaS):** [Supabase](https://supabase.io/)
-
-## 4. Required Features List
-
-The project is divided into three levels of features. Completing the **Basic and Intermediate** levels is mandatory, while the **Advanced** level is optional for those who wish to earn extra credit.
-
-### Basic Level (60% of grade)
-
-- **Authentication:**
-  - Screen for creating a new account (Sign Up) using email and password.
-  - Screen for signing in (Sign In).
-  - Mechanism for signing out (Sign Out).
-
-- **Display Expenses:**
-  - Main screen displaying a list of all expenses recorded for the current user.
-
-- **Add Expense:**
-  - Form for adding a new expense containing the following fields: Amount, Description, and Category.
-
-- **Delete Expense:**
-  - Ability to delete any expense from the list.
-
-### Intermediate Level (30% of grade)
-
-- **Edit Expense:**
-  - Ability to edit data of a previously recorded expense.
-
-- **Expense Categories:**
-  - Categories should be a predefined list (e.g., Food, Transportation, Bills, Entertainment, Health).
-
-- **UI State Management:**
-  - All possible UI states must be handled clearly using Bloc, including:
-    - Loading state while fetching data or executing an operation.
-    - Success state when the operation completes successfully.
-    - Error state to display an appropriate error message when an operation fails.
-
-- **Clean User Interface:**
-  - Design a simple, organized, and user-friendly interface.
-
-### Advanced Level (10% of grade - Optional)
-
-- **Filter Expenses:**
-  - Add functionality to filter the displayed expenses in the list based on category.
-
-- **Expense Summary:**
-  - On the main screen or a separate screen, display a simple expense summary. This can be in text format (e.g., "Total spending in Food category: $500") or a simple chart (Bonus).
-
-- **Real-time Updates:**
-  - Update the expense list in real-time when adding or editing any expense without needing to manually reload the page.
-
-
-## 5. Supabase Setup
-
-1. Create a new project in [Supabase](https://app.supabase.io/).
-
-2. Use the SQL editor to create an `expenses` table with the following structure:
-
-| Column Name   | Type         | Constraints                                    |
-| :------------ | :----------- | :--------------------------------------------- |
-| `id`          | `uuid`       | Primary Key, default `uuid_generate_v4()`      |
-| `user_id`     | `uuid`       | Foreign Key referencing `auth.users(id)`       |
-| `amount`      | `numeric`    | Not Null                                       |
-| `description` | `text`       |                                                |
-| `category`    | `text`       | Not Null                                       |
-| `created_at`  | `timestamptz`| default `now()`                                |
-
-
-## 6. Evaluation Criteria
-
-Your project will be evaluated based on the following criteria:
-
-| Criterion                                      | Percentage |
-| :--------------------------------------------- | :--------- |
-| **Architecture and Code Quality**              | 20%        |
-| **Correct Implementation of Bloc/Cubit**       | 30%        |
-| **Proper Integration with Supabase**           | 25%        |
-| **Completeness of Required Features**          | 20%        |
-| **UI Quality and User Experience**             | 5%         |
+* **Framework:** Flutter
+* **Language:** Dart
+* **State Management:** Flutter Bloc
+* **Backend & Database:** Supabase
 
 ---
 
-**Good luck with your project!**
+## ✨ Features
 
+This project implements all features specified in the assessment requirements.
+
+### 🔒 Basic Level (Mandatory)
+
+* **Authentication:**
+    * [x] User Sign Up (Email & Password)
+    * [x] User Sign In
+    * [x] User Sign Out
+* **Expense Management:**
+    * [x] Display a list of all expenses for the current user.
+    * [x] Add a new expense (Amount, Description, Category).
+    * [x] Delete an expense from the list.
+
+### 📈 Intermediate Level (Mandatory)
+
+* **Expense Management:**
+    * [x] Edit an existing expense.
+    * [x] Categories are a predefined list (Food, Transportation, Bills, Entertainment, Health).
+* **UI & State Management:**
+    * [x] All UI states are handled clearly using Bloc (Loading, Success, Error).
+    * [x] A clean, organized, and user-friendly interface.
+
+### 🚀 Advanced Level (Optional Bonus)
+
+* **Real-time Updates:**
+    * [x] The expense list updates in real-time (using Supabase Realtime) when an expense is added, edited, or deleted.
+* **Filtering:**
+    * [x] Ability to filter the displayed expenses by category.
+* **Expense Summary:**
+    * [x] The main screen displays a simple text-based summary of spending (e.g., "Total spending in Food category: $500").
+
+---
+
+## 🗄️ Supabase Database Setup
+
+The application relies on a single `expenses` table in Supabase, linked to the `auth.users` table for user-specific data.
+
+**`expenses` Table Structure:**
+
+| Column | Type | Constraints |
+| :--- | :--- | :--- |
+| `id` | `uuid` | Primary Key, default `uuid_generate_v4()` |
+| `user_id` | `uuid` | Foreign Key referencing `auth.users(id)` |
+| `amount` | `numeric` | Not Null |
+| `description` | `text` | |
+| `category` | `text` | Not Null |
+| `created_at` | `timestamptz` | default `now()` |
+
+---
+
+## 🚀 Getting Started
+
+To run this project, you will need to set up your own Supabase project.
+
+1.  **Clone the repository:**
+    ```sh
+    git clone https://github.com/Camp-management/bloc-with-supabase-project-73azn.git
+    cd bloc-with-supabase-project-73azn
+
+    ```
+
+2.  **Install dependencies:**
+    ```sh
+    flutter pub get
+    ```
+
+3.  **Set up Supabase:**
+    * Create a new project on [Supabase](https://supabase.com/).
+    * Use the SQL Editor to create the `expenses` table using the schema above.
+    * In your Flutter project, configure your Supabase URL and Anon Key. This is typically done in your `main.dart` or a separate configuration file.
+
+4.  **Run the app:**
+    ```sh
+    flutter run
+    ```
